@@ -97,8 +97,6 @@ export function getStructuredDataGraph() {
           "Pet friendly",
           "Private dining",
         ].map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
-        // Price confirmed by owner 25 Nov 2026 (matches EazyDiner listing)
-        priceRange: "₹800 for two (approx.)",
         telephone: BUSINESS.phone,
         address: {
           "@type": "PostalAddress",

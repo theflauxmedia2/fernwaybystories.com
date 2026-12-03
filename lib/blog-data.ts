@@ -31,8 +31,8 @@ const FACTS: Record<string, string> = {
   hoursDisplay: BUSINESS.hoursDisplay,
   address: BUSINESS.address.full,
   phone: BUSINESS.phoneDisplay,
-  fridayJam: "every Friday, a candlelight midnight jamming session runs from 11pm to 2am",
-  saturdayBand: "every Saturday night a live band plays in the garden",
+  fridayJam: "every Friday, a candlelight midnight jamming session runs from 11:30pm to 1:30am",
+  saturdayBand: "every Saturday night a live band plays in the garden, 11:30pm to 1:30am",
 };
 
 const DIR = path.join(process.cwd(), "content", "blog");

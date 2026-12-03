@@ -2,7 +2,7 @@
   "slug": "candlelight-dinner-near-bangalore",
   "title": "Candlelight Dinner Near Bangalore: Date Nights Under the Open Sky",
   "heroTitle": "Candlelight",
-  "description": "Planning a candlelight dinner near Bangalore? Fernway by Stories sets candlelit garden tables every night — a date night spot for couples on the Bangalore–Mysore Expressway.",
+  "description": "Planning a candlelight dinner near Bangalore? Fernway by Stories hosts candlelight jamming every Friday and free romantic nights — a date night spot for couples on the Bangalore–Mysore Expressway.",
   "datePublished": "2026-11-24",
   "image": "/ambience/14.webp",
   "imageAlt": "Garden lights coming on at dusk at Fernway by Stories, a date night spot near Bangalore",
@@ -15,16 +15,16 @@
   ],
   "sections": [
     {
-      "heading": "Candlelight every night — no special booking needed",
+      "heading": "Romantic nights, free to attend",
       "paragraphs": [
-        "At Fernway by Stories, candlelit tables aren't a package you have to pre-book. Every night, the garden is set with candles, warm lights and greenery, so any dinner here can be a candlelight dinner.",
+        "At Fernway by Stories, romantic nights and jamming sessions are free: no ticket needed. The garden has warm lights, greenery and a bonfire every night, so any dinner here can feel like a special occasion.",
         "It's why couples drive out from Bengaluru for date nights, anniversaries and birthdays: open sky above, no city noise, and nobody rushing you out — we're open till 6am."
       ]
     },
     {
       "heading": "The best night for couples: Friday candlelight jamming",
       "paragraphs": [
-        "If you can only pick one night, pick Friday — {{fridayJam}}. Soft live music, candles on every table and a late dinner make it our most romantic evening of the week."
+        "If you can only pick one night, pick Friday — {{fridayJam}}. Soft live music under the open sky and a late dinner make it our most romantic evening of the week."
       ]
     },
     {

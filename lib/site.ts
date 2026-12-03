@@ -63,7 +63,7 @@ export const SEO = {
   // "Expressway" stays in the description and homepage heading.
   defaultTitle: "Late-Night Cafe & Restaurant on Bangalore–Mysore Highway | Fernway by Stories",
   defaultDescription:
-    "Late-night garden cafe in Mayaganahalli on the Bangalore–Mysore Expressway, open till 6am. Candlelit dinners, live music & North Indian food. Book a table.",
+    "Late-night garden cafe in Mayaganahalli on the Bangalore–Mysore Expressway, open till 6am. Bonfire nights, live music & North Indian food. Book a table.",
   keywords: [
     "late night cafes in Bangalore",
     "cafes open till late night",

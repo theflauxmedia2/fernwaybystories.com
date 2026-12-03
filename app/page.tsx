@@ -69,7 +69,7 @@ const roadTripStops = [
   {
     num: "03",
     title: "Date Nights & Celebrations",
-    desc: "Candlelit tables, greenery, and live music make Fernway a romantic, couple-friendly restaurant on the Bangalore Mysore Highway — made for date nights, birthday dinners, and anniversary dinners near Ramanagara.",
+    desc: "A bonfire every night, greenery, and live music make Fernway a romantic, couple-friendly restaurant on the Bangalore Mysore Highway — made for date nights, birthday dinners, and anniversary dinners near Ramanagara.",
   },
 ];
 
@@ -254,7 +254,7 @@ export default function Home() {
                   >
                     Fernway by Stories is a new iconic landmark in Mayaganahalli, on the Bengaluru Mysore Highway
                     near Ramanagara — garden dining and open-air seating for afternoons and evenings that deserve
-                    more than ordinary. Candlelit tables, North Indian and globally inspired food, and coffee
+                    more than ordinary. A bonfire every night, North Indian and globally inspired food, and coffee
                     for conversations that run late — we&apos;re open till 6am. Pull up. Stay as long as you like.
                   </p>
 

@@ -26,12 +26,12 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Is Fernway good for a date night or candlelight dinner?",
     answer:
-      "Yes. Candlelit garden tables, greenery and live music make Fernway a favourite with couples for date nights and candlelight dinners — an easy drive out of Bengaluru, away from city noise.",
+      "Yes. Open-air garden tables, a bonfire every night and live music make Fernway a favourite with couples for date nights and candlelight dinners — an easy drive out of Bengaluru, away from city noise.",
   },
   {
     question: "What is the price for two at Fernway by Stories?",
     answer:
-      "A meal for two at Fernway by Stories costs about ₹800, which makes it an affordable garden cafe and restaurant stop on the Bangalore–Mysore highway — whether for lunch, dinner or a late-night meal.",
+      "It depends on what you order. See the full menu on our menu page, or call us and we will help you plan — whether for lunch, dinner or a late-night meal.",
   },
   {
     question: "How do I book a table at Fernway by Stories?",
@@ -50,7 +50,7 @@ export const homeFaqs: FaqItem[] = [
   {
     question: "Does Fernway by Stories have live music?",
     answer:
-      "Yes. Every Friday we host a candlelight midnight jamming session from 11pm to 2am, and every Saturday a live band plays in our open-air garden. We also run DJ and lounge nights and themed evenings — follow us on Instagram or see our events page for what's coming up.",
+      "Yes. A live band plays every Friday and Saturday night, 11:30pm to 1:30am, in our open-air garden. Jamming sessions and romantic nights are free to attend; tickets for ticketed events are on District — follow us on Instagram or see our events page for what's coming up.",
   },
   {
     question: "Can I celebrate a birthday or anniversary at Fernway?",
