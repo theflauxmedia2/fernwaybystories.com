@@ -6,10 +6,10 @@ import Footer from "../components/Footer";
 import PageHero from "../components/PageHero";
 import RevealOnScroll from "../components/RevealOnScroll";
 import { createPageMetadata } from "@/lib/seo";
-import { blogPosts } from "@/lib/blog-data";
+import { blogPosts, formatDate } from "@/lib/blog-data";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Journal – Late Nights, Candlelight & Live Music",
+  title: "Blog – Late Nights, Candlelight & Live Music",
   description:
     "Stories and guides from Fernway by Stories: late-night cafes, candlelight dinners, live music nights and road-trip stops on the Bangalore–Mysore Expressway.",
   path: "/blog",
@@ -24,8 +24,8 @@ export default function BlogIndexPage() {
       <Nav />
       <main>
         <PageHero
-          label="Fernway Journal"
-          title="Journal"
+          label="Fernway by Stories"
+          title="Blog"
           subtitle="Late nights, candlelight and live music on the Bangalore–Mysore Expressway"
         />
 
@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
             {blogPosts.map((post, i) => (
               <RevealOnScroll key={post.slug} delay={i * 80}>
                 <article className="flex flex-col gap-4">
-                  <Link href={`/blog/${post.slug}`} className="relative block img-overlay" style={{ aspectRatio: "4/3" }}>
+                  <Link href={`/blog/${post.slug}`} className="relative block img-overlay" style={{ aspectRatio: "3/2" }}>
                     <Image
                       src={post.image}
                       alt={post.imageAlt}
@@ -43,6 +43,9 @@ export default function BlogIndexPage() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </Link>
+                  <p className="section-label">
+                    <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
+                  </p>
                   <h2 className="heading-display" style={{ fontSize: "clamp(1.5rem, 2.4vw, 2rem)" }}>
                     <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                   </h2>

@@ -7,7 +7,7 @@ import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import ReserveTableLink from "../../components/ReserveTableLink";
 import { createPageMetadata } from "@/lib/seo";
-import { blogPosts, getBlogPost } from "@/lib/blog-data";
+import { blogPosts, formatDate, getBlogPost } from "@/lib/blog-data";
 import { getBlogPostingStructuredData } from "@/lib/json-ld";
 
 // Static export: only the slugs listed below exist; anything else is a 404 (dynamicParams must be false)
@@ -42,53 +42,60 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <Nav />
       <main>
-        <PageHero label="Fernway Journal" title={post.heroTitle} subtitle={post.title} />
+        <PageHero
+          label={<time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>}
+          title={post.title}
+          titleClassName="page-hero-title--post"
+        />
 
         <article className="section-bg-cream">
-          <div className="section-wrap section-pad flex flex-col gap-8" style={{ maxWidth: "46rem" }}>
-            <div className="relative img-overlay" style={{ aspectRatio: "16/10" }}>
-              <Image src={post.image} alt={post.imageAlt} fill priority className="object-cover" sizes="(max-width: 768px) 100vw, 46rem" />
+          <div className="section-wrap section-pad flex flex-col gap-10">
+            <Link href="/blog" className="section-label blog-back">← All blog posts</Link>
+            {/* heroTitle is only a short label on the photo; the H1 above is always the full title */}
+            <div className="relative img-overlay blog-photo" style={{ aspectRatio: "16/9" }}>
+              <Image src={post.image} alt={post.imageAlt} fill priority className="object-cover" sizes="(max-width: 1280px) 100vw, 1120px" />
+              <p className="section-label blog-photo-label">{post.heroTitle}</p>
             </div>
-            <p className="section-label">
-              <time dateTime={post.datePublished}>
-                {new Date(post.datePublished).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
-              </time>
-            </p>
 
-            {post.sections.map((section) => (
-              <section key={section.heading} className="flex flex-col gap-4">
-                <h2 className="heading-display" style={{ fontSize: "clamp(1.5rem, 2.6vw, 2.1rem)" }}>
-                  {section.heading}
-                </h2>
-                {section.paragraphs.map((text) => (
-                  <p key={text} className="body-text">{text}</p>
-                ))}
-                {section.list && (
-                  <ul className="body-text list-disc pl-5 flex flex-col gap-2">
-                    {section.list.map((item) => (
-                      <li key={item}>{item}</li>
+            <div className="blog-post-body flex flex-col gap-10">
+              {post.sections.map((section) => (
+                <section key={section.heading} className="flex flex-col gap-4">
+                  <h2 className="heading-display" style={{ fontSize: "clamp(1.6rem, 2.6vw, 2.2rem)" }}>
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs.map((text) => (
+                    <p key={text} className="body-text">{text}</p>
+                  ))}
+                  {section.list && (
+                    <ul className="body-text list-disc pl-5 flex flex-col gap-2">
+                      {section.list.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              ))}
+
+              <div className="flex flex-wrap gap-4">
+                <ReserveTableLink className="btn-gold">Reserve a Table</ReserveTableLink>
+                <Link href="/blog" className="btn-outline-dark">All blog posts</Link>
+              </div>
+
+              {others.length > 0 && (
+                <nav aria-label="More from the blog" className="flex flex-col gap-3 pt-8 blog-more">
+                  <p className="section-label">More from the blog</p>
+                  <ul className="flex flex-col gap-2">
+                    {others.map((p) => (
+                      <li key={p.slug}>
+                        <Link href={`/blog/${p.slug}`} className="body-text underline underline-offset-4">
+                          {p.title}
+                        </Link>
+                      </li>
                     ))}
                   </ul>
-                )}
-              </section>
-            ))}
-
-            <div className="flex flex-wrap gap-4 pt-4">
-              <ReserveTableLink className="btn-gold">Reserve a Table</ReserveTableLink>
+                </nav>
+              )}
             </div>
-
-            <nav aria-label="More from the journal" className="flex flex-col gap-3 pt-8">
-              <p className="section-label">More from the Journal</p>
-              <ul className="flex flex-col gap-2">
-                {others.map((p) => (
-                  <li key={p.slug}>
-                    <Link href={`/blog/${p.slug}`} className="body-text underline underline-offset-4">
-                      {p.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
           </div>
         </article>
 

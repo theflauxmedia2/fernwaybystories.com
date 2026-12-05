@@ -3363,3 +3363,43 @@ a,
   margin: 0.5rem 0 1.5rem;
   max-width: 60ch;
 }
+
+/* ── Blog post (content/blog/*.json) ── */
+/* Post titles are full sentences, so they sit smaller and wider than the one-word page titles */
+.page-hero-title.page-hero-title--post {
+  font-size: clamp(2rem, 5vw, 3.9rem);
+  line-height: 1.04;
+  max-width: min(28ch, 100%);
+  text-wrap: balance;
+}
+.blog-back { text-decoration: none; }
+.blog-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* Legibility floor under the heroTitle label on any photo */
+.blog-photo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(20, 22, 18, 0.55), transparent);
+  pointer-events: none;
+}
+.blog-photo-label {
+  position: absolute;
+  left: clamp(1rem, 2.5vw, 1.75rem);
+  bottom: clamp(0.9rem, 2.2vw, 1.5rem);
+  z-index: 1;
+  font-size: 0.7rem;
+  color: var(--text-dark);
+}
+/* ~70 characters a line at the 1rem reading size */
+.blog-post-body {
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.blog-post-body .body-text { font-size: 1rem; line-height: 1.85; }
+/* Unlayered reset beats Tailwind's pl-5, so the indent is set here to keep bullets inside the column */
+.blog-post-body ul { padding-left: 1.25rem; }
+.blog-post-body .blog-more ul { padding-left: 0; }
+.blog-post-body li::marker { color: var(--gold); }
+.blog-more { border-top: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); }
