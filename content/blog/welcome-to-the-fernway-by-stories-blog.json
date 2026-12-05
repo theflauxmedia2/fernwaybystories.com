@@ -1,0 +1,27 @@
+{
+  "slug": "welcome-to-the-fernway-by-stories-blog",
+  "title": "Welcome to the Fernway by Stories blog",
+  "heroTitle": "Welcome to our blog",
+  "description": "The Fernway by Stories blog: news from our team, new dishes and drinks, events and tips for planning your next visit, all in one place.",
+  "datePublished": "2026-12-05",
+  "image": "/ambience/1.webp",
+  "imageAlt": "A garden path with stepping stones, lawns and young trees at Fernway by Stories",
+  "keywords": [
+    "fernway by stories blog"
+  ],
+  "sections": [
+    {
+      "heading": "What you will find on the Fernway by Stories blog",
+      "paragraphs": [
+        "Short reads on new dishes and drinks, upcoming events and what is happening at our venue.",
+        "Every post is based on details our team has confirmed."
+      ]
+    },
+    {
+      "heading": "Plan your visit",
+      "paragraphs": [
+        "For timings, menus and bookings, see the other pages of this website. New posts appear on this page as they are published."
+      ]
+    }
+  ]
+}
