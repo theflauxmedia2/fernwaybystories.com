@@ -101,7 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogPostingStructuredData(post)) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogPostingStructuredData(post)).replace(/</g, "\\u003c") }}
         />
       </main>
       <Footer />
