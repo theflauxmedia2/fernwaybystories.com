@@ -6,6 +6,7 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import ReserveTableLink from "../../components/ReserveTableLink";
+import { BlogButton, Linked } from "../../components/BlogBits";
 import { createPageMetadata } from "@/lib/seo";
 import { blogPosts, formatDate, getBlogPost } from "@/lib/blog-data";
 import { getBlogPostingStructuredData } from "@/lib/json-ld";
@@ -64,20 +65,22 @@ export default async function BlogPostPage({ params }: Props) {
                     {section.heading}
                   </h2>
                   {section.paragraphs.map((text) => (
-                    <p key={text} className="body-text">{text}</p>
+                    <p key={text} className="body-text"><Linked text={text} /></p>
                   ))}
                   {section.list && (
                     <ul className="body-text list-disc pl-5 flex flex-col gap-2">
                       {section.list.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}><Linked text={item} /></li>
                       ))}
                     </ul>
                   )}
+                  <BlogButton button={section.button} />
                 </section>
               ))}
 
               <div className="flex flex-wrap gap-4">
-                <ReserveTableLink className="btn-gold">Reserve a Table</ReserveTableLink>
+                {/* The last section may already end with a booking button (D-55): don't show two in a row. */}
+                {!post.sections.slice(-1).some((s) => s.button?.url.includes("reservego.co")) && <ReserveTableLink className="btn-gold">Reserve a Table</ReserveTableLink>}
                 <Link href="/blog" className="btn-outline-dark">All blog posts</Link>
               </div>
 
