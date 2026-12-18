@@ -6,7 +6,7 @@ import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
 import PageHero from "../../components/PageHero";
 import ReserveTableLink from "../../components/ReserveTableLink";
-import { BlogButton, Linked } from "../../components/BlogBits";
+import { BlogButtons, Linked } from "../../components/BlogBits";
 import { createPageMetadata } from "@/lib/seo";
 import { blogPosts, formatDate, getBlogPost } from "@/lib/blog-data";
 import { getBlogPostingStructuredData } from "@/lib/json-ld";
@@ -74,13 +74,13 @@ export default async function BlogPostPage({ params }: Props) {
                       ))}
                     </ul>
                   )}
-                  <BlogButton button={section.button} />
+                  <BlogButtons buttons={section.buttons} />
                 </section>
               ))}
 
               <div className="flex flex-wrap gap-4">
                 {/* The last section may already end with a booking button (D-55): don't show two in a row. */}
-                {!post.sections.slice(-1).some((s) => s.button?.url.includes("reservego.co")) && <ReserveTableLink className="btn-gold">Reserve a Table</ReserveTableLink>}
+                {!post.sections.slice(-1).some((s) => s.buttons?.some((b) => b.url.includes("reservego.co"))) && <ReserveTableLink className="btn-gold">Reserve a Table</ReserveTableLink>}
                 <Link href="/blog" className="btn-outline-dark">All blog posts</Link>
               </div>
 
